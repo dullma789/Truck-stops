@@ -562,10 +562,11 @@ def merge_two_records(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
             merged[field] = secondary[field]
 
     # Spaces: prefer NTAD official count when merging NTAD+OSM, otherwise keep larger explicit count
-    s1, s2 = merged.get("truck_spaces"), secondary.get("truck_spaces")
-    if s1 is None and s2 is not None:
+    s1, s2 = merged.get("truck_spaces"),secondary.get("truck_spaces")
+        if s1 is None and s2 is not None:
         merged["truck_spaces"] = s2
-                merged["truck_spaces_source"] = secondary.get("truck_spaces_source", "")
+            merged["truck_spaces_source"] = secondary.get("truck_spaces_source", "")
+
     elif s1 is not None and s2 is not None:
         if secondary.get("truck_spaces_source") == "ntad" and merged.get("truck_spaces_source") != "ntad":
             merged["truck_spaces"] = s2
