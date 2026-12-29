@@ -565,4 +565,15 @@ def merge_two_records(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
     s1, s2 = merged.get("truck_spaces"), secondary.get("truck_spaces")
     if s1 is None and s2 is not None:
         merged["truck_spaces"] = s2
-        merged["truck_spaces_source"] = secondary.
+                merged["truck_spaces_source"] = secondary.get("truck_spaces_source", "")
+    elif s1 is not None and s2 is not None:
+        if secondary.get("truck_spaces_source") == "ntad" and merged.get("truck_spaces_source") != "ntad":
+            merged["truck_spaces"] = s2
+            merged["truck_spaces_source"] = "ntad"
+        elif s2 > s1 and merged.get("truck_spaces_source") == secondary.get("truck_spaces_source"):
+            merged["truck_spaces"] = s2
+
+    merged["sources"] = sorted(set(primary["sources"]) | set(secondary["sources"]))
+    merged["osm_ids"] = sorted(set(primary["osm_ids"]) | set(secondary["osm_ids"]))
+    merged["merged_count"] = primary["merged_count"] + secondary["merged_count"]
+    return merged
